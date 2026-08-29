@@ -1,0 +1,67 @@
+{
+    /* 
+     * Requires the Rust Language Server (rust-analyzer) and Cortex-Debug extensions
+     * https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer
+     * https://marketplace.visualstudio.com/items?itemName=marus25.cortex-debug
+     */
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "probe-rs-debug",
+            "request": "launch",
+            "name": "CAN example",
+            "cwd": "",
+            "connectUnderReset": false,
+            "chip": "STM32H743ZITx",
+            "flashingConfig": {
+                "flashingEnabled": true,
+                "haltAfterReset": false,
+            },
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,
+                    "programBinary": "./target/thumbv7em-none-eabihf/debug/examples/can_heartbeat"
+                }
+            ]
+        },
+        {
+            "type": "probe-rs-debug",
+            "request": "launch",
+            "name": "probe-rs Test",
+            "cwd": "",
+            "connectUnderReset": false,
+            "chip": "STM32H743ZITx",
+            "flashingConfig": {
+                "flashingEnabled": true,
+                "haltAfterReset": true
+            },
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,
+                    "programBinary": "target/thumbv7em-none-eabihf/debug/scheme-firmware",
+
+                }
+            ]
+        },
+        {
+            "type": "probe-rs-debug",
+            "request": "launch",
+            "name": "hello_world example",
+            "cwd": "${workspaceFolder}",
+            // Debug for Custom supervisor
+             "chip": "STM32H743ZITx",
+            // Debug for Evaluation Board
+            //"chip": "STM32H755ZITx",
+            "flashingConfig": {
+                "flashingEnabled": true,
+                "haltAfterReset": false
+            },
+            "coreConfigs": [
+                {
+                "coreIndex": 0,
+                "programBinary": "./target/thumbv7em-none-eabihf/debug/examples/hello_world"
+                }
+            ]
+        }
+    ]
+}
